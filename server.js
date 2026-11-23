@@ -144,7 +144,16 @@ app.post("/api/members", async function (req, res) {
             email: email
         });
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        if (error.code === "ER_DUP_ENTRY") {
+            return res.status(409).json({
+                message: "This email is already registered."
+            });
+        }    
+
+        res.status(500).json({
+            message: "Internal server error."
+        });
+
     }
 });
 
