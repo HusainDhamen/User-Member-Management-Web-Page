@@ -1009,3 +1009,34 @@ searchButton {
     color: #75685f;
     margin-top: 15px;
 }
+
+#sidebar.collapsed {
+    width: 80px;
+}
+
+#sidebar.collapsed nav {
+    display: none;
+}
+
+#sidebar.collapsed h2 {
+    display: none;
+}
+
+#sidebar.collapsed + #mainPage {
+    margin-left: 80px;
+}
+
+#sidebar,
+#mainPage {
+    transition: 0.3s ease;
+}
+
+#sideBarButton {
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    #sidebar.collapsed + #mainPage {
+        margin-left: 0;
+    }
+}

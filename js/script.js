@@ -1,21 +1,12 @@
 
 // Sidebar
 const sideBarButton = document.getElementById("sideBarButton");
+const sidebar = document.getElementById("sidebar");
 
-const sidebarNav = document.querySelector("#sidebar nav");
-
-if (sideBarButton && sidebarNav) {
-
-  sideBarButton.addEventListener("click", function () {
-
-    if (sidebarNav.style.display === "none") {
-      sidebarNav.style.display = "block";
-
-    } else {
-      sidebarNav.style.display = "none";
-    }
-  });
-
+if (sideBarButton && sidebar) {
+    sideBarButton.addEventListener("click", function () {
+        sidebar.classList.toggle("collapsed");
+    });
 }
 
 
@@ -316,3 +307,4 @@ if (form && membersList) {
 
   loadMembers();
 }
+
