@@ -1040,3 +1040,20 @@ searchButton {
         margin-left: 0;
     }
 }
+
+.topNavigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.topNavigation a {
+    text-decoration: none;
+    color: #4a3a30;
+    white-space: nowrap;
+}
+
+.topNavigation a:hover {
+    text-decoration: underline;
+}
