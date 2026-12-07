@@ -1057,3 +1057,17 @@ searchButton {
 .topNavigation a:hover {
     text-decoration: underline;
 }
+
+button {
+    background-color: #8c725c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 18px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #705844;
+}
