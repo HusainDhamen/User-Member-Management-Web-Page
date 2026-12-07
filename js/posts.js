@@ -1,11 +1,14 @@
 let posts = [];
 
-$.getJSON("data/posts.json", function(data) 
-{
-  posts = data;
-  showPosts(posts);
-});
-
+if (localStorage.getItem("communityPosts")) {
+    posts = JSON.parse(localStorage.getItem("communityPosts"));
+    showPosts(posts);
+} else {
+    $.getJSON("data/posts.json", function(data) {
+        posts = data;
+        showPosts(posts);
+    });
+}
 
 
 let postsForm = document.getElementById("postsForm");
@@ -82,6 +85,8 @@ postsForm.addEventListener("submit", function (event) {
 
   console.log(JSON.stringify({ posts: posts }, null, 2));
 
+
+  localStorage.setItem("communityPosts", JSON.stringify(posts));
   showPosts(posts);
   postsForm.reset();
 });
@@ -141,5 +146,9 @@ $("#allPosts").on("click", ".edit", function () {
 $("#allPosts").on("click", ".delete", function () {
     let id = $(this).data("id");
     posts = $.grep(posts, function (x) { return x.id !== id; });
+    searchPosts();
+
+    localStorage.setItem("communityPosts", JSON.stringify(posts));
+
     searchPosts();
 });

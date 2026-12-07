@@ -13,29 +13,37 @@ if (sideBarButton && sidebar) {
 // Community Posts
 const postsList = document.getElementById("postsList");
 
-const posts = [
-
-  { title: "Welcome to Bridges", text: "Say hi and tell us what you are studying." },
-
-  { title: "Study group for IST", text: "Looking for people to study with this week." },
-
-  { title: "Internship tips", text: "Share what helped you find an internship." }
-
-];
-
-
-if (postsList) {
-  posts.forEach(post => {
-
+function displayPost(post) {
     const card = document.createElement("div");
-    addLine(card, "h3", post.title);
 
-    addLine(card, "p", post.text);
+    addLine(card, "h3", post.title);
+    addLine(card, "p", "Category: " + post.category);
+    addLine(card, "p", post.description);
 
     postsList.appendChild(card);
-  });
 }
 
+if (postsList) {
+
+    
+    if (localStorage.getItem("communityPosts")) {
+        let posts = JSON.parse(localStorage.getItem("communityPosts"));
+        posts.forEach(displayPost);
+    } else {
+        $.getJSON("data/posts.json", function(data) {
+            data.forEach(displayPost);
+        });
+    }
+
+    
+    $.getJSON("/api/submissions", function(data) {
+        data.forEach(function(post) {
+            if (post.status === "approved") {
+                displayPost(post);
+            }
+        });
+    });
+}
 
 // Signup Page
 
